@@ -41,6 +41,8 @@
 
 #include <geoclue/gc-iface-satellite.h>
 
+#define MPS_TO_KNOTS (3600.0 / 1852.0)
+
 struct gps_data_t gps_raw_data;
 
 typedef struct gps_data_t gps_data_l;
@@ -549,7 +551,7 @@ get_velocity (GcIfaceVelocity       *gc,
 	GeoclueGpsd *gpsd = GEOCLUE_GPSD (gc);
 	
 	*timestamp = as_time_t(&gpsd->last_fix->time);
-	*speed = gpsd->last_fix->speed;
+	*speed = gpsd->last_fix->speed * MPS_TO_KNOTS;
 	*direction = gpsd->last_fix->track;
 	*climb = gpsd->last_fix->climb;
 	*fields = gpsd->last_velo_fields;
